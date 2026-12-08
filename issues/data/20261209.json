@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-09",
+  "lead": {
+    "kicker": "一面トップ／AI・半導体",
+    "head": "SEMICON Japan、東京で開幕　NVIDIAが「AIで設計・製造に変革」",
+    "sub": ["節目の第50回、11日まで東京ビッグサイトで", "AI需要が半導体産業の最大の推進力に"],
+    "lede": "半導体製造装置・材料の国際展示会「SEMICON Japan」が9日、東京ビッグサイトで開幕した。主催するSEMIにとって節目の第50回。会期は11日までの3日間で、AIを使った半導体の設計・製造の効率化が最大のテーマとなっている。",
+    "body": [
+      "NVIDIAの産業・計算工学担当バイスプレジデント、ティム・コスタ氏が9日午前11時50分から基調講演し、「次世代半導体の設計と製造のためのAI」と題して、AIとアクセラレーテッドコンピューティングによるシミュレーション高速化や歩留まり向上の手法を紹介する予定。同日には「フィジカルAIとロボティクス」をテーマにしたパネル討議も開かれる。",
+      "主催者側は新設の企画「TechLeadersARENA」で、稼働する量子コンピューターの実機や、自動車・スマートフォンの分解展示を初めて披露する。前回（2025年）の来場者は12万人を超え、2023年の8万5千人から拡大が続いている。"
+    ],
+    "sources": [
+      {"label": "NVIDIA", "url": "https://www.nvidia.com/ja-jp/events/semicon-japan/", "title": "SEMICON Japan 2026 セッション案内"},
+      {"label": "SEMI", "url": "https://www.semi.org/en/semi-press-release/semicon-japan-2026-marks-50th-edition-with-launch-of-new-techleadersarena", "title": "SEMICON Japan 2026 Marks 50th Edition"},
+      {"label": "EE Times Japan", "url": "https://eetimes.itmedia.co.jp/ee/articles/2611/30/news002.html", "title": "SEMICON Japan 来場者動向"}
+    ]
+  },
+  "quotes": [
+    {"name": "日経平均株価", "note": "（8日15時・日本時間）", "value": "60,012.33", "unit": "円", "diff": "＋388.97", "dir": "up"},
+    {"name": "NYダウ", "note": "（9日5時・日本時間）", "value": "50,748.02", "unit": "ドル", "diff": "＋327.41", "dir": "up"},
+    {"name": "円相場", "note": "（9日5時・日本時間）", "value": "160.78", "unit": "円", "diff": "＋0.04", "dir": "up"},
+    {"name": "米国債10年", "note": "（9日4時・日本時間）", "value": "4.997", "unit": "%", "diff": "−0.007", "dir": "dn"},
+    {"name": "ビットコイン", "note": "（9日5時・日本時間）", "value": "47,711", "unit": "ドル", "diff": "＋0.6%", "dir": "up"},
+    {"name": "日本国債10年", "note": "（3日入札・最低落札価格の利回り）", "value": "2.797", "unit": "%", "diff": "—", "dir": "flat"},
+    {"name": "フラット35（買取型）", "note": "（12月渡し・最長35年最低金利、前月比）", "value": "3.85", "unit": "%", "diff": "＋0.04", "dir": "up"},
+    {"name": "変動金利（大手行）", "note": "（11月時点・確認できた3行の範囲）", "value": "1.195〜1.275", "unit": "%", "diff": "—", "dir": "flat"},
+    {"name": "主要AIモデルAPI価格", "note": "（Claude Opus 5.5・100万トークン、入力／出力）", "value": "4／20", "unit": "ドル", "diff": "—", "dir": "flat"}
+  ],
+  "rail_note": "日本国債10年は12月3日入札の最低落札価格、変動金利（大手行）は11月時点で確認できた3行（三菱UFJ・りそな・みずほ）の範囲、AIモデルのAPI価格はAnthropicの公式発表価格（9月22日発表分）で、いずれも基準日が異なるため単純比較はできない。『—』は前日比・前月比を確認できなかったもの。フラット35の前月比は11月の3.81%との差で算出した。",
+  "weather": {
+    "meta": "東京・9日",
+    "icon": "🌦️",
+    "cond": "曇り　午後は雨",
+    "hi": "13℃",
+    "lo": "11℃",
+    "pop": "60%",
+    "note": "<b>きょう9日</b>　前日までの季節外れの高温は落ち着き、関東は曇りや雨で肌寒い一日となる見込み。気象庁(8日17時発表)によると東京の降水確率は0〜6時50%、6〜12時40%、12〜18時60%、18〜24時50%。<b>10日</b>も全国的にすっきりしない空が続き、東北・北海道は寒さが増す見込み。",
+    "sources": [
+      {"label": "気象庁", "url": "https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=130010&lang=jp", "title": "東京都東京地方 天気予報"},
+      {"label": "ウェザーニュース", "url": "https://weathernews.jp/news/202612/080131/", "title": "明日12月9日(水)の天気予報"}
+    ]
+  },
+  "sections": [
+    {
+      "name": "技術面",
+      "meta": "開発基盤・AIサービス",
+      "layout": "grid",
+      "stories": [
+        {
+          "sode": "Copilot",
+          "head": "GitHub Copilot、旧Claudeモデル除外　Visual Studio 2026では新機能",
+          "paras": [
+            "GitHubは11月30日、Copilotで使えた「Claude Opus 4.8（fast）」の高速版モデルの提供を終了した。アンソロピック側の提供終了を反映した措置で、利用中のユーザーには最新のClaude Opusモデルへの自動切り替えが案内されており、ワークフローの変更は不要という。",
+            "12月3日には、Visual Studio 2026向けにCopilotの新機能の提供も始まった。スケジュール実行のオートメーション機能追加や、JetBrains 2025.2のサポート終了もあわせて発表されている。"
+          ],
+          "sources": [
+            {"label": "AI-SOUKEN", "url": "https://www.ai-souken.com/article/github-copilot-updates-2026", "title": "GitHub Copilotの更新まとめ"},
+            {"label": "CodeZine", "url": "https://codezine.jp/article/detail/22738", "title": "Visual Studio 2026のCopilot新機能"}
+          ]
+        },
+        {
+          "sode": "Claude",
+          "head": "Claudeの新「Projects」、Teamプランで9日から既定オン",
+          "paras": [
+            "アンソロピックは、Team・Enterprise向けに刷新した新しい「Projects」機能を11月30日からベータ公開した。ひとつの会話で関連する作業をまとめてClaudeに任せられるという。",
+            "対象のTeam組織では、オーナーが「Keep disabled」を選ばない限り、9日から新Projectsが既定で有効になる。Enterpriseでは、オーナーが有効化するまでオフのままとなる。従来のプロジェクトは「classic projects」として引き続き利用できる。"
+          ],
+          "sources": [
+            {"label": "Anthropic Help Center", "url": "https://support.claude.com/en/articles/12138966-release-notes", "title": "Claude Release Notes"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "産業面",
+      "meta": "半導体・AI投資",
+      "layout": "grid",
+      "stories": [
+        {
+          "sode": "SEMICON",
+          "head": "半導体展示会、節目の第50回　ロボティクス・量子計算も焦点に",
+          "paras": [
+            "東京ビッグサイトで9日開幕した「SEMICON Japan」は第50回の節目。新設の企画「TechLeadersARENA」では、稼働中の量子コンピューターの実機展示や、自動車・スマートフォンの分解展示を初めて行う。",
+            "9日午前にはNVIDIAの基調講演に続き、「フィジカルAIとロボティクスが半導体産業を変える未来」をテーマにしたパネル討議も予定されている。半導体産業の裾野が自動車・ロボット分野に広がっていることを示す構成だ。"
+          ],
+          "sources": [
+            {"label": "SEMI", "url": "https://www.semi.org/en/semi-press-release/semicon-japan-2026-marks-50th-edition-with-launch-of-new-techleadersarena", "title": "SEMICON Japan 2026 Marks 50th Edition"},
+            {"label": "NVIDIA", "url": "https://www.nvidia.com/ja-jp/events/semicon-japan/", "title": "SEMICON Japan 2026 セッション"}
+          ]
+        },
+        {
+          "sode": "政策",
+          "head": "政府、AI・半導体への戦略投資を継続　熊本JASM・北海道ラピダスを軸に",
+          "paras": [
+            "経済産業省は、AI需要の拡大を受けて半導体産業の成長の軸がAIに移ったとの認識を示している。2022年の生成AI登場以降、ロジック半導体の比重が増しているとの整理だ。",
+            "政府は「AI・半導体産業基盤強化フレーム」を策定し、熊本県のJASM（台湾TSMCとの合弁）や北海道のラピダスなど国内プロジェクトへの支援を通じて、事業者の予見可能性を確保する方針を示している。"
+          ],
+          "sources": [
+            {"label": "経済産業省", "url": "https://www.meti.go.jp/policy/kyoso_seisaku/20251212002.pdf", "title": "半導体・デジタル産業戦略関連資料"},
+            {"label": "経済産業省（関東経済産業局）", "url": "https://www.kanto.meti.go.jp/seisaku/iot_robot/digital_industry/data/1_260206meti.pdf", "title": "AI・半導体政策動向"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "不動産面",
+      "meta": "住宅ローン・マンション",
+      "layout": "grid",
+      "stories": [
+        {
+          "sode": "金利",
+          "head": "住宅ローン変動金利、12月から本格上昇へ　短プラ上昇を反映",
+          "paras": [
+            "日銀は10月29〜30日の金融政策決定会合で政策金利の据え置きを決めたが、9月に1.00%から1.25%へ上げた影響で大手銀行の短期プライムレートは上昇しており、新規借り入れの変動金利は12月から上がる見通しとなっている。三菱UFJ銀行は、9月18日発表の短プラ上昇を反映し、12月1日から変動金利の基準金利を見直すとしている。",
+            "一方、11月の10年固定金利は長期金利の低下を受けて4カ月ぶりに下がった。植田日銀総裁は、政策金利について「今後も毎回の会合で判断する」との姿勢を示している。"
+          ],
+          "sources": [
+            {"label": "リクルート「ホームズ」", "url": "https://finance.recruit.co.jp/article/n292/", "title": "住宅ローンの変動金利、12月から上昇の動き"},
+            {"label": "三菱UFJ銀行", "url": "https://www.bk.mufg.jp/info/hendoukinri5.html", "title": "住宅ローン変動金利の基準金利見直しに関するお知らせ"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "総合面",
+      "meta": "国会・政治",
+      "layout": "grid",
+      "stories": [
+        {
+          "sode": "国会",
+          "head": "臨時国会、会期延長の検討が強まる　消費減税法案は参院終盤審議",
+          "paras": [
+            "10月5日に召集された第222回臨時国会は会期69日間で12日が会期末だが、与党内では会期を延長する検討が強まっているもようだ。審議が立て込み、スケジュールが窮屈になっていることが背景にある。",
+            "食品の消費税を8%から1%に2年間引き下げる法案は、11月6日に衆院を通過し、参院で終盤の審議が続いている。衆院の定数削減法案は継続審議となる可能性があり、高市首相は来年の通常国会での成立を目指す考えを示している。補正予算は16日の成立が見込まれている。"
+          ],
+          "sources": [
+            {"label": "現代ビジネス", "url": "https://gendai.media/articles/-/173556", "title": "会期延長は不可避か"},
+            {"label": "北海道新聞", "url": "https://www.hokkaido-np.co.jp/article/1253584/", "title": "衆院定数削減、継続審議に"}
+          ]
+        },
+        {
+          "sode": "法案",
+          "head": "国籍法改正の議員立法案、参院に提出　神谷宗幣議員らが発議",
+          "paras": [
+            "国籍法の一部を改正する法律案が12月4日、参議院に提出された。神谷宗幣議員ら5人による議員発議で、審議経過はまだ記録されていない。",
+            "同じ臨時国会には、生活負担軽減のための給付等に関する法律案も11月24日に参院議員発議で提出されている。いずれも今国会での取り扱いは今後の審議にかかっている。"
+          ],
+          "sources": [
+            {"label": "参議院", "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222100222012.htm", "title": "第222回国会 議案情報"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "文化面〔音楽・アニメ〕",
+      "meta": "チャート・新作コラボ",
+      "layout": "two",
+      "stories": [
+        {
+          "sode": "音楽",
+          "head": "Billboard JAPANヒートシーカーズ、This is LASTが4週連覇",
+          "paras": [
+            "Billboard JAPANの新人・中堅向けチャート「Heatseekers Songs」で、This is LASTの「シェイプシフター」が4週連続の首位となった。同チャートにはJURIN ASAYAが初登場している。"
+          ],
+          "sources": [
+            {"label": "Yahoo!ニュース", "url": "https://news.yahoo.co.jp/articles/fb4d5d771ab81c607210eeac1cd061ab77cea228", "title": "Heatseekers Songsランキング"}
+          ]
+        },
+        {
+          "sode": "アニメ",
+          "head": "『ジョジョ』×有馬記念、コラボ「JOJO ARIMA」27日開催",
+          "paras": [
+            "アニメ『スティール・ボール・ラン ジョジョの奇妙な冒険』と中央競馬の有馬記念（12月27日）のコラボ企画「JOJO ARIMA」の開催が決まった。コラボグッズや関連イベントが予定されている。",
+            "『リコリス・リコイル』と東海道新幹線のコラボも第2弾が12月23日から始まり、名古屋での乗車特典配布が予定されている。"
+          ],
+          "sources": [
+            {"label": "GIGAZINE", "url": "https://gigazine.net/news/20261204-headline/", "title": "JOJO ARIMA開催決定ほか"}
+          ]
+        }
+      ]
+    }
+  ],
+  "yoroku": [
+    "今日の紙面を横断して流れているのは、AIが「使う道具」から「作る力」へと踏み出している気配である。",
+    "一面で報じたSEMICON Japanの基調講演は、AIを使ってチップの設計や製造そのものを速くする話だった。技術面で触れたCopilotやClaudeの新機能は、人がコードを書く作業の方をAIに委ねる話だ。入口と出口が違うだけで、根は同じに見える。",
+    "産業面で見た国内の半導体投資も、結局はAI需要というひとつの波に支えられている。半導体を作る現場にAIが入り、AIを動かす現場で半導体が焼かれる。どちらが先かはもう問えない段に来ているのかもしれない。"
+  ],
+  "notice": "この号はウェブ検索による情報に基づき、一部は二次情報（ニュースサイトの要約）を含みます。市場・金利等の数値は、日経平均は8日15時、NYダウ・円相場・ビットコインは9日5時、米国債10年は9日4時（いずれも日本時間）の値を使用しました。日本国債10年は12月3日入札の最低落札価格による利回り、変動金利（大手行）は11月時点で確認できた3行（三菱UFJ・りそな・みずほ）の範囲、主要AIモデルのAPI価格はAnthropicの公式発表価格（9月22日発表分）です。『—』は前日比・前月比を確認できなかったことを示します。フラット35の前月比は11月の3.81%との差で算出しました。産業面の政策関連記事は、確認できた直近の資料（2025年12月・2026年2月付）に基づく背景説明であり、本日時点の新しい発表ではありません。天気は気象庁が8日17時に発表した東京地方予報に基づきます。"
+}
