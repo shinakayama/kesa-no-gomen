@@ -1,0 +1,413 @@
+<title>けさの五面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;700&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#EFEEE7;
+    --panel:#F7F6F1;
+    --ink:#000000;
+    --ink-soft:#33362F;
+    --muted:#6C6F65;
+    --rule:#C6C4B7;
+    --hair:#D8D6CA;
+    --ai:#23407F;          /* 藍 */
+    --enji:#8C2B3A;        /* 臙脂 */
+    --tint:#E4E5DC;
+    --shadow:rgba(24,26,24,.14);
+    --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+    --display:"Shippori Mincho B1","Noto Serif JP","Hiragino Mincho ProN",serif;
+    --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#14161A; --panel:#1A1D22; --ink:#E9E7DE; --ink-soft:#CFCDC3;
+      --muted:#8E9188; --rule:#3A3E45; --hair:#2C3037; --tint:#22262C;
+      --ai:#8FA9E8; --enji:#DE8290; --shadow:rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#14161A; --panel:#1A1D22; --ink:#E9E7DE; --ink-soft:#CFCDC3;
+    --muted:#8E9188; --rule:#3A3E45; --hair:#2C3037; --tint:#22262C;
+    --ai:#8FA9E8; --enji:#DE8290; --shadow:rgba(0,0,0,.5);
+  }
+
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);
+       -webkit-font-smoothing:antialiased;line-height:1.85;}
+  .sheet{max-width:1160px;margin:0 auto;padding:clamp(18px,3vw,40px) clamp(14px,3vw,36px) 64px;
+         background:var(--panel);box-shadow:0 0 0 1px var(--hair),0 18px 48px -34px var(--shadow);}
+  a{color:var(--ai);text-underline-offset:.18em;text-decoration-thickness:.06em;}
+  a:focus-visible{outline:2px solid var(--enji);outline-offset:3px;}
+
+  /* ── 題字 ───────────────────────── */
+  .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;
+            padding-bottom:10px;border-bottom:3px solid var(--ink);}
+  .masthead::after{content:"";display:block;flex:1 0 100%;height:0;}
+  .title-lockup{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .nameplate{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6.4vw,3.9rem);
+             line-height:1;letter-spacing:.06em;margin:0;}
+  .nameplate .dot{color:var(--enji);}
+  .colophon{font-family:var(--sans);font-size:.72rem;color:var(--muted);text-align:right;
+            line-height:1.9;letter-spacing:.04em;font-variant-numeric:tabular-nums;}
+  .colophon b{color:var(--ink-soft);font-weight:500;}
+  .hairline{height:1px;background:var(--ink);margin-top:3px;opacity:.55;}
+
+  /* ── 面見出し ──────────────────── */
+  .page-label{display:flex;align-items:center;gap:10px;margin:0 0 14px;}
+  .page-label .mark{width:9px;height:9px;background:var(--enji);flex:none;}
+  .page-label h2{font-family:var(--sans);font-weight:700;font-size:.86rem;letter-spacing:.34em;
+                 margin:0;white-space:nowrap;}
+  .page-label .fill{flex:1;height:1px;background:var(--rule);}
+  .page-label .meta{font-family:var(--sans);font-size:.68rem;color:var(--muted);letter-spacing:.1em;}
+
+  /* ── トップ ───────────────────── */
+  .top{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:0 30px;
+       margin-top:26px;padding-bottom:26px;border-bottom:3px double var(--rule);}
+  .kicker{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.2em;
+          color:var(--enji);margin:0 0 8px;}
+  .lead-head{font-family:var(--display);font-weight:700;font-size:clamp(1.85rem,4.4vw,3rem);
+             line-height:1.32;letter-spacing:.01em;margin:0;text-wrap:balance;}
+  .lead-sub{font-family:var(--display);font-size:clamp(1rem,2vw,1.22rem);color:var(--enji);
+            margin:10px 0 0;font-weight:600;line-height:1.6;text-wrap:balance;}
+  .lede{margin:16px 0 0;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);
+        font-size:1.02rem;line-height:1.95;}
+  .two-col{columns:2;column-gap:26px;column-rule:1px solid var(--hair);margin-top:16px;}
+  .two-col p{margin:0 0 .9em;font-size:.94rem;text-align:justify;}
+  .two-col p:last-child{margin-bottom:0;}
+  @media (max-width:760px){.two-col{columns:1;}}
+
+  /* ── 相場欄 ───────────────────── */
+  .rail{border-left:1px solid var(--rule);padding-left:26px;}
+  @media (max-width:900px){
+    .top{grid-template-columns:1fr;gap:26px;}
+    .rail{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:20px;}
+  }
+  .q{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+     padding:7px 0;border-bottom:1px dotted var(--rule);font-family:var(--sans);
+     font-variant-numeric:tabular-nums;break-inside:avoid;page-break-inside:avoid;}
+  .q:last-child{border-bottom:0;}
+  .q .n{font-size:.79rem;font-weight:500;color:var(--ink-soft);line-height:1.55;}
+  .q .vv{display:flex;align-items:baseline;gap:8px;justify-content:flex-end;flex:none;}
+  .q .v{font-size:.82rem;font-weight:700;white-space:nowrap;text-align:right;}
+  .q .d{font-size:.72rem;font-weight:700;white-space:nowrap;text-align:right;
+        min-width:4.3em;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .q .d.up{color:var(--enji);} .q .d.dn{color:var(--ai);}
+  .unit{font-weight:400;font-size:.72rem;color:var(--muted);margin-left:2px;}
+  .dn{color:var(--ai);} .up{color:var(--enji);}
+  .rail-note{font-family:var(--sans);font-size:.68rem;color:var(--muted);line-height:1.8;
+             margin:12px 0 0;padding-top:10px;border-top:1px solid var(--hair);}
+
+  /* ── 天気欄（東京） ───────────── */
+  .wx{margin-top:24px;}
+  .wx-today{display:flex;align-items:center;gap:16px;padding:10px 0 14px;
+            border-bottom:1px solid var(--rule);}
+  .wx-icon{font-size:2.4rem;line-height:1;flex:none;}
+  .wx-cond{font-family:var(--sans);font-size:.86rem;font-weight:700;color:var(--ink-soft);
+           letter-spacing:.06em;}
+  .wx-temps{font-family:var(--sans);font-variant-numeric:tabular-nums;
+            display:flex;align-items:baseline;gap:8px;}
+  .wx-temps .hi{font-size:1.4rem;font-weight:700;color:var(--enji);}
+  .wx-temps .lo{font-size:1.05rem;font-weight:700;color:var(--ai);}
+  .wx-temps .sep{color:var(--muted);font-weight:400;font-size:.85rem;}
+  .wx-pop{font-family:var(--sans);font-size:.82rem;color:var(--ink-soft);margin-left:auto;
+          text-align:right;line-height:1.6;}
+  .wx-pop b{font-size:1rem;color:var(--ai);}
+
+  /* ── 記事グリッド ─────────────── */
+  .section{margin-top:34px;}
+  .grid{display:grid;gap:0 26px;grid-template-columns:repeat(3,minmax(0,1fr));}
+  .grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  @media (max-width:880px){.grid,.grid.two{grid-template-columns:1fr;gap:0;}}
+  article.story{padding:0 0 20px;border-left:1px solid var(--hair);padding-left:22px;}
+  article.story:first-child{border-left:0;padding-left:0;}
+  @media (max-width:880px){
+    article.story{border-left:0;padding-left:0;padding-top:20px;border-top:1px solid var(--hair);}
+    article.story:first-child{padding-top:0;border-top:0;}
+  }
+  .story h3{font-family:var(--display);font-weight:700;font-size:1.22rem;line-height:1.5;
+            margin:0 0 4px;text-wrap:balance;}
+  .story .sode{font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.16em;
+               color:var(--muted);margin:0 0 8px;}
+  .story p{margin:0 0 .8em;font-size:.9rem;line-height:1.9;text-align:justify;}
+  .src{font-family:var(--sans);font-size:.68rem;color:var(--muted);line-height:1.7;margin:0;}
+  .src a{color:var(--ai);}
+
+  /* ── 数表（不動産） ───────────── */
+  .figure-box{background:var(--tint);padding:16px 18px;margin:4px 0 12px;}
+  .figure-box h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;margin:0 0 10px;
+                 color:var(--ink-soft);font-weight:700;}
+  .figure-box table{width:100%;border-collapse:collapse;font-family:var(--sans);
+                    font-variant-numeric:tabular-nums;font-size:.8rem;}
+  .figure-box th{text-align:left;font-weight:400;color:var(--ink-soft);padding:5px 0;}
+  .figure-box td{text-align:right;font-weight:700;padding:5px 0;}
+  .figure-box tr+tr th,.figure-box tr+tr td{border-top:1px solid var(--hair);}
+  .figure-box .cap{font-family:var(--sans);font-size:.66rem;color:var(--muted);margin:10px 0 0;line-height:1.7;}
+
+  /* ── コラム ───────────────────── */
+  .column{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 30px;
+          border-top:3px double var(--rule);padding-top:24px;}
+  @media (max-width:900px){.column{grid-template-columns:1fr;gap:26px;}}
+  .yoroku{border:1px solid var(--rule);padding:22px 24px;background:var(--tint);}
+  .yoroku h3{font-family:var(--display);font-size:1.05rem;margin:0 0 12px;letter-spacing:.3em;
+             font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--rule);}
+  .yoroku p{margin:0 0 .9em;font-size:.92rem;line-height:2;text-align:justify;}
+  .yoroku p:last-of-type{margin-bottom:0;}
+  .yoroku .sign{font-family:var(--sans);font-size:.68rem;color:var(--muted);margin-top:14px;text-align:right;}
+
+  .sources h3{font-family:var(--sans);font-size:.76rem;letter-spacing:.2em;margin:0 0 12px;font-weight:700;}
+  .sources ol{margin:0;padding-left:1.3em;font-family:var(--sans);font-size:.76rem;line-height:1.95;color:var(--muted);}
+  .sources li{margin-bottom:.35em;}
+  .notice{margin-top:22px;padding:14px 16px;border:1px solid var(--hair);
+          font-family:var(--sans);font-size:.72rem;line-height:1.9;color:var(--muted);}
+  .notice b{color:var(--ink-soft);font-weight:700;letter-spacing:.1em;}
+  @media (prefers-reduced-motion:no-preference){
+    .sheet{animation:rise .5s ease-out both;}
+    @keyframes rise{from{opacity:.55;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  }
+
+  /* ── 段組み紙面（相場欄以降） ──── */
+  .broadsheet{columns:3;column-gap:28px;column-rule:1px solid var(--hair);margin-top:30px;}
+  @media (max-width:1000px){.broadsheet{columns:2;}}
+  @media (max-width:700px){.broadsheet{columns:1;}}
+  .broadsheet .grid,.broadsheet .grid.two,.broadsheet .column{display:block;}
+  .broadsheet .column{border-top:0;padding-top:0;margin-top:0;}
+  .broadsheet .section{margin:0 0 6px;}
+  .broadsheet .page-label{break-after:avoid;page-break-after:avoid;margin-bottom:12px;}
+  .broadsheet article.story{border-left:0;border-top:0;padding:0 0 18px;margin:0;
+                            break-inside:avoid;page-break-inside:avoid;}
+  .broadsheet .yoroku,.broadsheet .sources{break-inside:avoid;page-break-inside:avoid;
+                                           margin:0 0 18px;}
+  .broadsheet .figure-box{break-inside:avoid;page-break-inside:avoid;}
+  .broadsheet .figure-box th{font-size:.74rem;line-height:1.5;padding-right:8px;}
+  .broadsheet .figure-box td{font-size:.78rem;white-space:nowrap;}
+  .broadsheet .story p{text-align:left;}
+
+  /* ── 印刷（PDF） ────────────────── */
+  @page{size:A3 portrait;margin:14mm 13mm;}
+  @media print{
+    :root{
+      --paper:#FFFFFF; --panel:#FFFFFF; --ink:#000000; --ink-soft:#33362F;
+      --muted:#5E6157; --rule:#B9B7AA; --hair:#D2D0C4; --tint:#F0EFE7;
+      --ai:#23407F; --enji:#8C2B3A;
+    }
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{background:#fff;}
+    .sheet{max-width:none;padding:0;box-shadow:none;animation:none;}
+    article.story,.figure-box,.yoroku,.notice,.rail{break-inside:avoid;}
+    .story h3,.lead-head,.page-label{break-after:avoid;}
+    .section{break-inside:auto;}
+    .column{break-before:auto;}
+    .two-col{columns:3;}
+    .two-col p{text-align:left;}
+    .lede{columns:2;column-gap:32px;}
+
+    /* 相場・指標は紙面幅いっぱいの2段組みに */
+    .top{grid-template-columns:1fr;gap:0;}
+    .rail{border-left:0;padding-left:0;margin-top:22px;padding-top:16px;
+          border-top:1px solid var(--ink);break-inside:avoid;page-break-inside:avoid;}
+    .quotes{columns:2;column-gap:32px;column-rule:1px solid var(--hair);}
+    .rail-note{columns:2;column-gap:32px;}
+    .wx-today{break-inside:avoid;page-break-inside:avoid;}
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="title-lockup">
+      <h1 class="nameplate">けさの五面<span class="dot">・</span></h1>
+    </div>
+    <p class="colophon">
+      <b>2026年（令和8年）12月10日 木曜日</b><br>
+      第93号（第4版）／朝刊／6面立て<br>
+      編集 Claude Code ／ 出典はウェブ検索
+    </p>
+  </header>
+  <div class="hairline"></div>
+
+  <!-- ── 一面トップ ── -->
+  <div class="top">
+    <div class="lead">
+      <p class="kicker">一面トップ／政治・国会</p>
+      <h2 class="lead-head">食料品消費税の減税法案、参院特別委が9日に集中審議　会期末12日、延長論強まる</h2>
+      <p class="lead-sub">与党、国民民主・公明に協力要請　衆院は6日に通過<br>会期延長なら衆院定数削減法案の扱いも焦点に</p>
+      <p class="lede">
+        食料品の消費税率を2027年4月から2年間、8%から1%に引き下げる関連法案の参院審議が9日、本格化した。自民・立憲の国会対策委員長が合意した日程に基づき、参院特別委員会で4時間の質疑が行われた。会期末の12日までの成立は見通せず、与党内では会期延長論が強まっている。
+      </p>
+      <div class="two-col">
+        <p>法案は6日の衆院本会議で自民・公明・日本維新の会などの賛成多数により可決され、参院に送付された。参院では与党が過半数に届かず、自民党の小林鷹之政調会長は7日、公明党の西田実仁幹事長と会談し、働く中低所得者向けの所得連動型「就業者負担軽減支援金」の内容を説明して法案への理解を重ねて求めた。国民民主党への働き掛けも続いている。</p>
+        <p>10月5日召集の臨時国会は会期69日間で12日が会期末だが、参院審議の停滞を受け、与党内では1週間程度の会期延長が避けられないとの見方が出ている。延長となれば、継続審議の可能性がある衆院定数削減法案の扱いも次の焦点になる。</p>
+      </div>
+      <p class="src">出典：<a href="https://kumanichi.com/articles/2055280">熊本日日新聞</a>／<a href="https://www.nikkan-gendai.com/articles/view/news/396405">日刊ゲンダイ</a></p>
+    </div>
+
+    <aside class="rail">
+      <div class="page-label"><span class="mark"></span><h2>相場・指標</h2><span class="fill"></span></div>
+      <div class="quotes">
+        <div class="q"><span class="n">日経平均株価<br><span class="unit">（9日15時・日本時間）</span></span><span class="vv"><span class="v">59,354.99 <span class="unit">円</span></span><span class="d dn">−657.34</span></span></div>
+        <div class="q"><span class="n">NYダウ<br><span class="unit">（10日5時・日本時間）</span></span><span class="vv"><span class="v">50,511.93 <span class="unit">ドル</span></span><span class="d dn">−226.87</span></span></div>
+        <div class="q"><span class="n">円相場<br><span class="unit">（10日5時・日本時間）</span></span><span class="vv"><span class="v">161.00 <span class="unit">円</span></span><span class="d up">＋0.67</span></span></div>
+        <div class="q"><span class="n">米国債10年<br><span class="unit">（10日4時・日本時間）</span></span><span class="vv"><span class="v">4.935 <span class="unit">%</span></span><span class="d dn">−0.069</span></span></div>
+        <div class="q"><span class="n">ビットコイン<br><span class="unit">（10日5時・日本時間）</span></span><span class="vv"><span class="v">49,979 <span class="unit">ドル</span></span><span class="d up">＋5.7%</span></span></div>
+        <div class="q"><span class="n">日本国債10年<br><span class="unit">（7日引け・日本相互証券調べ）</span></span><span class="vv"><span class="v">2.719 <span class="unit">%</span></span><span class="d">—</span></span></div>
+        <div class="q"><span class="n">フラット35（買取型）<br><span class="unit">（12月渡し・最長35年最低金利、前月比）</span></span><span class="vv"><span class="v">3.85 <span class="unit">%</span></span><span class="d up">＋0.04</span></span></div>
+        <div class="q"><span class="n">変動金利（大手行）<br><span class="unit">（11月時点・確認できた3行の範囲）</span></span><span class="vv"><span class="v">1.195〜1.275 <span class="unit">%</span></span><span class="d">—</span></span></div>
+        <div class="q"><span class="n">主要AIモデルAPI価格<br><span class="unit">（Claude Sonnet 5・100万トークン、入力／出力）</span></span><span class="vv"><span class="v">2／10 <span class="unit">ドル</span></span><span class="d">—</span></span></div>
+      </div>
+      <p class="rail-note">日本国債10年は7日引け値（日本相互証券調べ）で、前号掲載の3日入札の最低落札価格利回りとは算出方法が異なるため前号比は示していない。フラット35と変動金利（大手行）は新しい基準日の値を確認できず、先号と同じ基準（12月渡し・11月時点）を継続した。主要AIモデルのAPI価格は各社公式発表をもとにした比較サイトの集計（二次情報）。『—』は前日比・前月比を確認できなかったもの。</p>
+
+      <div class="wx">
+        <div class="page-label"><span class="mark"></span><h2>天気</h2><span class="fill"></span><span class="meta">東京・10日</span></div>
+        <div class="wx-today">
+          <span class="wx-icon" aria-hidden="true">🌧️</span>
+          <span class="wx-cond">雨時々止む</span>
+          <span class="wx-temps"><span class="hi">10℃</span><span class="sep">／</span><span class="lo">8℃</span></span>
+          <span class="wx-pop">降水確率<br><b>—</b></span>
+        </div>
+        <p class="rail-note"><b>きょう10日</b>　気象庁が9日17時に発表した東京地方の予報によると、天気は雨時々止むで、予想気温は10℃・8℃。日本気象協会（tenki.jp）の都内地域別予報でも雨や雨時々曇が中心で、最高気温9℃前後の所が多い見込み。降水確率は確認できなかった。<b>あす11日</b>以降の全国概況は検索では確認できなかった。防災上の判断は気象庁の最新発表を確認するように。</p>
+        <p class="src" style="margin-top:8px;">出典：<a href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=130010&amp;lang=jp">気象庁</a>／<a href="https://tenki.jp/forecast/3/16/4410/13105/">tenki.jp</a></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ══ 段組み紙面 ══ -->
+  <div class="broadsheet">
+
+  <!-- ── 技術面 ── -->
+  <section class="section">
+    <div class="page-label"><span class="mark"></span><h2>技術面</h2><span class="fill"></span><span class="meta">AI開発基盤・API</span></div>
+    <div class="grid">
+      <article class="story">
+        <p class="sode">API</p>
+        <h3>GPT-5世代のAPI、10日で提供終了へ　新規利用は非推奨に</h3>
+        <p>複数のAI料金比較サイトによると、OpenAIのGPT-5世代モデルのAPIは12月10日で提供終了となる見通しだ。現行の価格は、GPT-5が入力100万トークン1.25ドル・出力10ドル、下位モデルのGPT-5 miniが0.25ドル・2ドル、nanoが0.05ドル・0.40ドルとされている。</p>
+        <p>一方、アンソロピックのClaude APIは、上位モデルのOpus 5が入力5ドル・出力25ドルで、前モデルのOpus 4.8から値上げはなかったと報じられている。標準モデルのSonnet 5は入力2ドル・出力10ドルとする情報が多いが、いずれも比較サイトの集計であり、正式な価格は各社公式ページで確認する必要がある。</p>
+        <p class="src">出典：<a href="https://www.getaiperks.com/en/ai/llm-api-pricing-comparison-2026">getaiperks</a>／<a href="https://tkmxai.it.com/gpt-5-pricing-in-2026-12">tkmxai</a></p>
+      </article>
+      <article class="story">
+        <p class="sode">Copilot</p>
+        <h3>GitHub Copilot、JetBrains向けに自動化機能をプレビュー</h3>
+        <p>GitHubのJetBrains向けCopilotプラグインの更新が11月30日付の公式changelogで公開された。定期的なタスクをスケジュールして繰り返し実行できる「Automation」機能がプレビューとして追加されたという。</p>
+        <p>国内メディアの記事では、Visual Studio 2026向けの新機能提供も12月の話題として取り上げられているが、正確な公開日は確認できていない。</p>
+        <p class="src">出典：<a href="https://labmemo.com/github-copilot-updates-2026-12/">labmemo</a>／<a href="https://codezine.jp/article/detail/22738">CodeZine</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 産業面 ── -->
+  <section class="section">
+    <div class="page-label"><span class="mark"></span><h2>産業面</h2><span class="fill"></span><span class="meta">半導体・AI投資</span></div>
+    <div class="grid">
+      <article class="story">
+        <p class="sode">SEMICON</p>
+        <h3>SEMICON Japan、2日目も熱気　新企画にラピダスやNVIDIA幹部</h3>
+        <p>9日に開幕した「SEMICON Japan」は10日も東京ビッグサイトで続いている。第50回の節目に合わせて新設された企画「TechLeadersARENA」には、ラピダスやNVIDIA、インテル、IBM、ソフトバンク、SCREENなどの幹部が登壇する予定で、半導体のサプライチェーン全体を見渡す構成になっている。</p>
+        <p>主催するSEMIによると会期は11日までの3日間。前回2025年の来場者は12万人を超えたとされ、拡大が続いている。</p>
+        <p class="src">出典：<a href="https://www.semi.org/en/semi-press-release/semicon-japan-2026-marks-50th-edition-with-launch-of-new-techleadersarena">SEMI</a>／<a href="https://eetimes.itmedia.co.jp/ee/articles/2611/30/news002.html">EE Times Japan</a></p>
+      </article>
+      <article class="story">
+        <p class="sode">Nvidia</p>
+        <h3>Nvidia、取締役会に輸出管理の監督委員会を新設</h3>
+        <p>米メディアの報道によると、Nvidiaの取締役会は国家安全保障・輸出管理を監督する新しい委員会を設けた。移り変わる規制環境への対応を狙うという。</p>
+        <p>同社は2027会計年度第3四半期の決算で、株式買い戻しプログラムに1,500億ドルを追加したとも報じられている。経営体制をめぐる報道は情報源によって内容が食い違うため、本紙では確認できた範囲にとどめた。</p>
+        <p class="src">出典：<a href="https://news.bgov.com/artificial-intelligence/nvidia-gives-upbeat-outlook-while-quashing-idea-of-huang-return">Bloomberg Government</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 不動産面 ── -->
+  <section class="section">
+    <div class="page-label"><span class="mark"></span><h2>不動産面</h2><span class="fill"></span><span class="meta">住宅ローン・マンション</span></div>
+    <div class="grid">
+      <article class="story">
+        <p class="sode">金利</p>
+        <h3>12月の住宅ローン変動金利、三菱UFJが主要行最低の1.195%</h3>
+        <p>日銀が9月に短期プライムレートの上昇を促したことを受け、大手銀行は12月の住宅ローン変動金利の基準金利を相次ぎ見直した。比較サイトの11月時点ランキングでは、三菱UFJ銀行が1.195%で主要行の中で最も低く、りそな銀行が1.250%、みずほ銀行が1.275〜1.725%などとなっている。</p>
+        <p>変動金利は2011年以来約15年ぶりに平均1%台を超える水準に乗ったとの専門家の指摘もある。日銀が12月17・18日の次回会合でさらに利上げするかどうかが、来年の住宅ローン金利を左右する焦点となる。</p>
+        <p class="src">出典：<a href="https://diamond-fudosan.jp/articles/-/1113376">diamond不動産研究所</a>／<a href="https://www.bk.mufg.jp/info/hendoukinri5.html">三菱UFJ銀行</a></p>
+      </article>
+      <article class="story">
+        <p class="sode">マンション</p>
+        <h3>首都圏新築マンション、26年度上半期平均1億1494万円　上半期初の1億円超</h3>
+        <p>不動産調査会社の集計によると、2026年度上半期（4〜9月）の首都圏新築マンション1戸あたり平均価格は、前年同期比21.1%高の1億1494万円だった。4年連続で過去最高を更新し、年度上半期として初めて1億円を超えた。一方で発売戸数は6.0%減の8,601戸と絞られている。</p>
+        <p>もっとも直近9月単月の価格は下落に転じており、今後も上昇が続くかどうかが焦点という。2025年通年の新規供給戸数は2万1,962戸（前年比4.5%減）で、1973年以降最少を更新していた。</p>
+        <p class="src">出典：<a href="https://www.kanaloco.jp/news/economy/article-1313865.html">神奈川新聞</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 総合面 ── -->
+  <section class="section">
+    <div class="page-label"><span class="mark"></span><h2>総合面</h2><span class="fill"></span><span class="meta">国会・政治</span></div>
+    <div class="grid">
+      <article class="story">
+        <p class="sode">国会</p>
+        <h3>高市首相、会期延長論に安堵？　『会期内に収めろ』指示の裏側</h3>
+        <p>臨時国会の会期末（12日）が近づくなか、与党内で浮上している会期延長論について、高市首相はひそかに安堵しているとの見方が報じられている。首相はこれまで閣僚らに会期内での決着を指示していたとされるが、参院審議の停滞を受けて延長論が強まっている。</p>
+        <p>延長の是非は、消費税減税法案の取り扱いや、来年度予算の編成日程にも影響する。与党は国民民主・公明両党の協力を取り込めるかを見極めながら、会期末までの対応を探っている。</p>
+        <p class="src">出典：<a href="https://www.nikkan-gendai.com/articles/view/news/396405">日刊ゲンダイ</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 文化面〔音楽・アニメ〕 ── -->
+  <section class="section">
+    <div class="page-label"><span class="mark"></span><h2>文化面〔音楽・アニメ〕</h2><span class="fill"></span><span class="meta">紅白・新作アニメ</span></div>
+    <div class="grid two">
+      <article class="story">
+        <p class="sode">音楽</p>
+        <h3>第77回紅白歌合戦、紅白とも計41組　稲葉浩志が特別企画で初出場</h3>
+        <p>NHKは12月31日放送の第77回紅白歌合戦の出場歌手を発表している。紅組は初出場2組を含む20組、白組は初出場5組を含む21組で、紅組最多出場は石川さゆりの49回目。</p>
+        <p>特別企画では、B'zの稲葉浩志がソロで紅白に初出場し、岩崎良美の「タッチ」を披露する予定。司会は芦田愛菜、堺雅人、二宮和也、鈴木奈穂子アナウンサーの4人が務める。</p>
+        <p class="src">出典：<a href="https://kumanichi.com/articles/2057389">熊本日日新聞</a></p>
+      </article>
+      <article class="story">
+        <p class="sode">アニメ</p>
+        <h3>『ノンタン』50周年、最新3DCGで新作アニメ化</h3>
+        <p>絵本・アニメ『ノンタン』の新作アニメ制作が発表されている。主人公の誕生日である7月11日に合わせた発表で、生誕50周年を記念し、最新の3DCGデザインで初めて映像化されるという。</p>
+        <p>2027年冬アニメは、集計によると46作品前後になる見通し。『ゴールデンカムイ』最終章「暴走列車編」や『SAKAMOTO DAYS』第2期、『ザ・ファブル』第2期など続編が目立ち、放送局や主題歌が未発表の作品も多く残っている。</p>
+        <p class="src">出典：<a href="https://www.toy-people.com/jp/?p=106152">TOYPEOPLE</a>／<a href="https://www.crank-in.net/animation/winter2027">crank-in!</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── コラム ── -->
+  <div class="column">
+    <div class="yoroku">
+      <h3>余録</h3>
+      <p>今日の紙面を通して流れているのは、金利という一本の糸である。</p>
+      <p>相場欄の米国債10年は4.935%まで下げ、日本国債10年も7日の引けで2.719%まで低下した。一方、不動産面で見た住宅ローンの世界では逆の動きが進む。三菱UFJ銀行の変動金利は12月から基準金利が見直され、フラット35の最低金利は3.85%で、1年前の1.97%からほぼ倍になった。市場の金利と、暮らしに直結する金利とが、同じ月に別の方向を向いている。</p>
+      <p>日銀の次回会合は17・18日。一面で見た会期末の国会の綱引きも、来年度予算や税制をどう組むかという『お金の使い方』をめぐる争いだ。金利という数字の裏には、誰がどれだけ負担するかという同じ問いが、形を変えて何度も顔を出している。</p>
+      <p class="sign">──けさの五面</p>
+    </div>
+    <div class="sources">
+      <div class="page-label"><span class="mark"></span><h2>本日の出典</h2><span class="fill"></span></div>
+      <ol>
+        <li><a href="https://kumanichi.com/articles/2055280">消費税減税論戦、舞台は参院へ</a></li>
+        <li><a href="https://www.nikkan-gendai.com/articles/view/news/396405">浮上する国会会期延長論</a></li>
+        <li><a href="https://www.getaiperks.com/en/ai/llm-api-pricing-comparison-2026">LLM API Pricing 2026</a></li>
+        <li><a href="https://tkmxai.it.com/gpt-5-pricing-in-2026-12">GPT-5 Pricing in 2026</a></li>
+        <li><a href="https://labmemo.com/github-copilot-updates-2026-12/">GitHub Copilot updates 2026-12</a></li>
+        <li><a href="https://codezine.jp/article/detail/22738">Visual Studio 2026でGitHub Copilotの新機能</a></li>
+        <li><a href="https://www.semi.org/en/semi-press-release/semicon-japan-2026-marks-50th-edition-with-launch-of-new-techleadersarena">SEMICON Japan 2026 Marks 50th Edition</a></li>
+        <li><a href="https://eetimes.itmedia.co.jp/ee/articles/2611/30/news002.html">SEMICON Japan 来場者動向</a></li>
+        <li><a href="https://news.bgov.com/artificial-intelligence/nvidia-gives-upbeat-outlook-while-quashing-idea-of-huang-return">Nvidia outlook report</a></li>
+        <li><a href="https://diamond-fudosan.jp/articles/-/1113376">住宅ローン金利ランキング</a></li>
+        <li><a href="https://www.bk.mufg.jp/info/hendoukinri5.html">住宅ローン変動金利の基準金利見直しに関するお知らせ</a></li>
+        <li><a href="https://www.kanaloco.jp/news/economy/article-1313865.html">新築マンション、1億1千万円超</a></li>
+        <li><a href="https://kumanichi.com/articles/2057389">紅白、モナキ・イコラブらが初出場</a></li>
+        <li><a href="https://www.toy-people.com/jp/?p=106152">『ノンタン』新作アニメ化</a></li>
+        <li><a href="https://www.crank-in.net/animation/winter2027">2027年冬アニメ一覧</a></li>
+        <li><a href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=130010&amp;lang=jp">東京都東京地方 天気予報</a></li>
+        <li><a href="https://tenki.jp/forecast/3/16/4410/13105/">文京区の今日明日の天気</a></li>
+      </ol>
+      <div class="notice">
+        <b>おことわり</b><br>
+        この号はウェブ検索による情報に基づき、一部は二次情報（ニュースサイトや比較サイトの要約）を含みます。市場・金利等の数値は、日経平均は9日15時、NYダウ・円相場・ビットコインは10日5時、米国債10年は10日4時（いずれも日本時間）の値を使用しました。日本国債10年は7日引け値（日本相互証券調べ）で、前号掲載の3日入札の最低落札価格利回りとは算出方法が異なるため前日比・前号比は示していません。フラット35（買取型）と変動金利（大手行）は新しい基準日の値を確認できず、先号と同じ基準（12月渡し・11月時点）を継続して掲載しました。主要AIモデルのAPI価格は各社公式発表に基づく比較サイトの集計（二次情報）です。『—』は前日比・前月比を確認できなかったことを示します。産業面のNvidiaの経営体制に関する報道は情報源によって内容が食い違うため、確認できた範囲（輸出管理の監督委員会新設、株式買い戻し）にとどめました。天気は気象庁が9日17時に発表した東京地方予報と日本気象協会（tenki.jp）の都内地域別予報の検索結果の要約に基づくもので、直接のページ取得はネットワーク制限により行えませんでした。降水確率は確認できませんでした。防災上の判断は気象庁の最新発表を確認してください。
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /broadsheet -->
+
+</div>
