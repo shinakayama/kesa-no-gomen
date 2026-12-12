@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-13",
+ "lead": {
+  "kicker": "一面トップ／政治",
+  "head": "臨時国会、会期末12日　与党は1週間程度の延長方針　消費税減税・定数削減の両法案は参院で越年の構え",
+  "sub": ["自民・立民の採決協議は不成立", "食料品消費税は2027年4月から2年間1%に"],
+  "lede": "第222回臨時国会は12日に会期末を迎えたが、食料品の消費税を2027年4月から2年間、8%から1%に下げる減税法案と、衆院議員定数を減らす法案の参院審議が長引き、自民・公明の与党は1週間程度の会期延長に向けた手続きに入った。年内の両法案成立は厳しい情勢で、越年審議になる可能性が出ている。",
+  "body": [
+   "政府は9日の閣議で、食料品消費税の時限的な引き下げと、所得に応じた給付制度の導入を盛り込んだ法案を決定し、国会に提出した。財源は赤字国債に頼らない方針が示されているが、参院では採決の進め方をめぐり自民党と立憲民主党の協議が合意に至らず、与党が目指していた12日中の成立は見送られた。",
+   "衆院議員の定数を465人から1割程度減らすことを目指す法案も、同じく参院で審議が続いている。与党は会期を1週間程度延長する方向で手続きを進めているが、延長後の採決日程は固まっておらず、年内の両法案成立が見通せない状態が続いている。"
+  ],
+  "sources": [
+   {"label": "熊本日日新聞", "url": "https://kumanichi.com/articles/2039431", "title": "臨時国会、10月5日召集伝達　自民、会期12月12日まで"},
+   {"label": "KAB", "url": "https://www.kab.co.jp/news/article/17122683", "title": "臨時国会、12日の会期末を前に"},
+   {"label": "北海道新聞", "url": "https://www.hokkaido-np.co.jp/article/1337601/", "title": "国会会期、1週間程度の延長検討"}
+  ]
+ },
+ "quotes": [
+  {"name": "日経平均株価", "note": "（11日終値）", "value": "57,564.61", "unit": "円", "diff": "−2,249.43", "dir": "dn"},
+  {"name": "NYダウ", "note": "（11日終値）", "value": "48,993.88", "unit": "ドル", "diff": "−154.71", "dir": "dn"},
+  {"name": "円相場", "note": "（12日6時・日本時間）", "value": "161.37", "unit": "円", "diff": "＋0.28", "dir": "up"},
+  {"name": "米国債10年", "note": "（12日4時・日本時間）", "value": "4.883", "unit": "%", "diff": "−0.046", "dir": "dn"},
+  {"name": "ビットコイン", "note": "（13日5時・日本時間）", "value": "47,753", "unit": "ドル", "diff": "＋1.8%", "dir": "up"},
+  {"name": "日本国債10年", "note": "（8日引け・前号と同値）", "value": "2.680", "unit": "%", "diff": "—", "dir": "flat"},
+  {"name": "フラット35（買取型）", "note": "（12月渡し・前号と同値、変更なし）", "value": "3.85", "unit": "%", "diff": "—", "dir": "flat"},
+  {"name": "変動金利（大手行）", "note": "（12月1日時点・主要13行調査、3行上げ10行据え置き）", "value": "1.240〜1.445", "unit": "%", "diff": "—", "dir": "flat"},
+  {"name": "主要AIモデルAPI価格", "note": "（Claude Sonnet 5・100万トークン、入力／出力・前号と同値）", "value": "2／10", "unit": "ドル", "diff": "—", "dir": "flat"}
+ ],
+ "rail_note": "日本国債10年・フラット35（買取型）・主要AIモデルAPI価格は新しい基準日の値を確認できず前号の基準を継続した。変動金利（大手行）は12月1日時点の主要13行調査に基づき、三菱UFJ銀行が1.445%（前月比＋0.25ポイント）に引き上げ、みずほ・りそな等10行は据え置いた。『—』は前日比・前月比を確認できなかったもの。",
+ "weather": {
+  "meta": "東京・13日",
+  "icon": "🌦️",
+  "cond": "曇りのち雨",
+  "hi": "13℃",
+  "lo": "6℃",
+  "pop": "—",
+  "note": "<b>きょう13日</b>　関東は体感的に冬本番の寒さとなり、日中も気温が上がりにくく、夜にかけて雨が降りやすい見込み。<b>あす14日</b>　南岸低気圧の影響で朝を中心に雨が強まるおそれがあり、最高気温は8℃前後までしか上がらない予想で真冬並みの寒さが続く。北日本や日本海側の山沿いでは大雪となる所がある見込み。",
+  "sources": [
+   {"label": "ウェザーニュース", "url": "https://weathernews.jp/news/202612/120151", "title": "今日は西日本や東日本で寒さ控えめ 明日は関東で冬の体感に"},
+   {"label": "東京新聞デジタル", "url": "https://www.tokyo-np.co.jp/weather/area_tomorrow/0313", "title": "東京の明日の天気予報"},
+   {"label": "Yahoo!ニュース", "url": "https://news.yahoo.co.jp/expert/articles/35d3b07c20c41ce0d5618424cb25eead856d96a1", "title": "スッキリしない天気の土日／週明けにかけて南岸低気圧"}
+  ]
+ },
+ "sections": [
+  {
+   "name": "技術面",
+   "meta": "AI・開発基盤",
+   "layout": "grid",
+   "stories": [
+    {
+     "sode": "Anthropic",
+     "head": "対話機能「Claude Duet」、正式提供へ　リサーチプレビュー終了、150カ国超のPro/Max/Ultra/Teamで利用可能に",
+     "paras": [
+      "Anthropicは、音声での自然な対話を目指す新機能「Claude Duet」のリサーチプレビューラベルを外し、Pro・Max・Ultra・Teamの各プランで待機リストを解除したと伝えられている。提供地域は150カ国以上に拡大したという。",
+      "Googleが法人向けAIエージェントでAnthropicやOpenAIのモデルを取り込む動きを強める中、Anthropicも自社サービスの対話機能を拡充し、個人・法人双方での利用体験を強化する狙いとみられる。"
+     ],
+     "sources": [
+      {"label": "archyde", "url": "https://www.archyde.com/google-anthropic-openai-meta-roll-out-major-ai-agent-and-health-updates/", "title": "Google, Anthropic, OpenAI, Meta Roll Out Major AI Agent and Health Updates"}
+     ]
+    },
+    {
+     "sode": "OpenAI",
+     "head": "新モデル「GPT-6.3 Astra」公開　性能はAnthropic・Googleを上回ると自社発表、第三者検証はこれから",
+     "paras": [
+      "OpenAIは新モデル「GPT-6.3 Astra」を公開したと報じられている。同社はAnthropicやGoogleのモデルを上回る性能をうたっているが、これは自社発表の段階で、第三者による検証結果はまだ出ていない。",
+      "OpenAIの発表は、Googleが法人向けGemini AgentでAnthropic・OpenAI双方のモデルを取り込むなど、主要3社がモデル性能と対応エコシステムの両面でしのぎを削る構図を映している。"
+     ],
+     "sources": [
+      {"label": "Benzinga", "url": "https://benzinga.com/markets/equities/26/12/64103127/anthropic-stock-in-focus-as-openai-launches-gpt-6-3-astra-and-nasdaq-100-inclusion-nears", "title": "Anthropic Stock in Focus as OpenAI Launches GPT-6.3 Astra and Nasdaq 100 Inclusion Nears"}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "産業面",
+   "meta": "AI・企業動向",
+   "layout": "grid",
+   "stories": [
+    {
+     "sode": "Google",
+     "head": "法人向け「Gemini Agent」を世界展開　Anthropic・OpenAIのモデルにも対応、個人向け「Minis」も追加",
+     "paras": [
+      "Googleは法人向けAIエージェント「Gemini Agent」の提供地域を広げ、AnthropicのClaudeやOpenAIのモデルへの対応を追加したと発表した。OpenAIのモデル対応は来週にもプレビュー提供される見通しという。",
+      "個々の従業員向けに特化した軽量版「Minis」機能も新たに加えており、企業向けAI市場で自社モデルに縛られない形でのシェア拡大を図る動きとみられる。"
+     ],
+     "sources": [
+      {"label": "VentureBeat", "url": "https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees", "title": "Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees"},
+      {"label": "MoneyToday", "url": "https://www.mt.co.kr/en/tech/2026/12/10/2026121009141074768", "title": "Google brings Claude and OpenAI models to Gemini to target enterprise AI market"}
+     ]
+    },
+    {
+     "sode": "市場",
+     "head": "Anthropic株、Nasdaq100組み入れ観測で注目　OpenAIの新モデル発表と重なる",
+     "paras": [
+      "Anthropicの株式について、来月に予定されるNasdaq100指数への組み入れが近づいているとの観測が市場で広がっている。OpenAIが新モデル「GPT-6.3 Astra」を公開したタイミングと重なり、AI主要企業を巡る競争と評価の両方が話題になっている。"
+     ],
+     "sources": [
+      {"label": "Benzinga", "url": "https://benzinga.com/markets/equities/26/12/64103127/anthropic-stock-in-focus-as-openai-launches-gpt-6-3-astra-and-nasdaq-100-inclusion-nears", "title": "Anthropic Stock in Focus as OpenAI Launches GPT-6.3 Astra and Nasdaq 100 Inclusion Nears"}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "不動産面",
+   "meta": "住宅ローン",
+   "layout": "grid",
+   "stories": [
+    {
+     "sode": "ローン金利",
+     "head": "12月のフラット35、3.850%に引き上げ　主要銀行の変動金利は据え置きが過半",
+     "paras": [
+      "住宅ローンの長期固定型「フラット35」（買取型・35年全期間固定の最低金利）の12月の金利は3.850%となり、11月の3.810%から上昇した。",
+      "一方、主要13銀行を対象にした調査では、変動金利（新規借入）を引き上げたのは3行にとどまり、10行は据え置いた。三菱UFJ銀行は9月の短期プライムレート引き上げを受け、12月1日から基準金利を見直し、1.445%（前月比＋0.250ポイント）とした。みずほ銀行（1.275%）やりそな銀行（1.240%）は前月と同水準を維持している。",
+      "来週17・18日に日銀の金融政策決定会合を控え、追加利上げの観測も借り手の選択に影響しそうだ。"
+     ],
+     "sources": [
+      {"label": "ダイヤモンド不動産研究所", "url": "https://diamond-fudosan.jp/articles/-/1113385", "title": "12月のフラット35は「3.850%」へ引き上げ！主要銀行の変動金利は据え置き過半"},
+      {"label": "三菱UFJ銀行", "url": "https://www.bk.mufg.jp/info/hendoukinri5.html", "title": "住宅ローン変動金利に関するお知らせ"}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "総合面",
+   "meta": "政治・経済指標",
+   "layout": "grid",
+   "stories": [
+    {
+     "sode": "国会",
+     "head": "衆院定数削減法案、参院で越年審議へ　465人から1割減が目標",
+     "paras": [
+      "自民党と日本維新の会が共同で提出した衆院議員定数削減法案は、衆院の定数を420人を超えない範囲とし、現行465人の1割削減を目標とする内容。消費税減税法案と同様に参院での審議が続き、会期内の採決は見送られた。",
+      "与党は会期を延長して審議を続ける方針だが、延長後の日程や採決の見通しは固まっていない。"
+     ],
+     "sources": [
+      {"label": "衆議院", "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g21905011.htm", "title": "衆議院議員の定数削減等に関する法律案要綱"}
+     ]
+    },
+    {
+     "sode": "物価",
+     "head": "全国消費者物価、11月分は18日公表　東京都区部は生鮮除き2.5%上昇、市場予想下回る",
+     "paras": [
+      "総務省統計局は、全国の消費者物価指数（11月分）を12月18日に公表する予定。先行指標となる東京都区部の11月中旬速報では、生鮮食品を除く総合指数が前年同月比2.5%前後の上昇となり、市場予想を下回ったと報じられている。",
+      "10月の全国値は生鮮食品を除く総合指数が前年同月比2.2%上昇だった。日銀が来週17・18日に追加利上げを検討するとされる中、物価の動向は会合の判断材料としても注目される。"
+     ],
+     "sources": [
+      {"label": "総務省統計局", "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html", "title": "消費者物価指数"},
+      {"label": "e-Stat", "url": "https://www.e-stat.go.jp/release-calendar/detail/00200573/202612180830", "title": "公表予定：消費者物価指数（全国11月分）"}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "文化面〔音楽・アニメ〕",
+   "meta": "音楽・アニメ",
+   "layout": "grid",
+   "stories": [
+    {
+     "sode": "音楽",
+     "head": "日本レコード大賞、ノミネート発表　Mrs. GREEN APPLE「Brand New」4年連続の大賞に挑む",
+     "paras": [
+      "第68回日本レコード大賞の各賞ノミネートが発表されている。Mrs. GREEN APPLEの「Brand New」が優秀作品賞に入り、受賞すれば同グループは4年連続の大賞となる。前年の最優秀新人賞HANAも「NON STOP」で大賞候補に名を連ねた。",
+      "大賞と最優秀新人賞は12月30日の生放送当日に発表される。番組はTBS系で同日17時30分から放送される予定。"
+     ],
+     "sources": [
+      {"label": "ORICON NEWS", "url": "https://www.oricon.co.jp/news/2452171/full/", "title": "第68回日本レコード大賞"}
+     ]
+    },
+    {
+     "sode": "アニメ",
+     "head": "TOHO animationの謎カウントダウン、14日0時に正体判明　少年ジャンプ作品のアニメ化と目される",
+     "paras": [
+      "TOHO animationの公式サイトに10日から謎のカウントダウンページが出現し、12月14日0時（13日24時）にゼロになる設定になっている。週刊少年ジャンプの公式Xも同じモチーフの動画を投稿しており、ジャンプ作品の新たなアニメ化発表が近いとの見方が広がっている。具体的な作品名は13日時点で確認されていない。",
+      "少年ジャンプ関連では、12月19・20日に幕張メッセで「ジャンプフェスタ2027」の開催も決まっており、年末にかけてアニメ化発表が相次ぐ可能性がある。"
+     ],
+     "sources": [
+      {"label": "でんファミニコゲーマー", "url": "https://news.denfaminicogamer.jp/news/261210y", "title": "ジャンプ関連の予告動画"}
+     ]
+    }
+   ]
+  }
+ ],
+ "yoroku": [
+  "臨時国会は会期末を越え、消費税減税法案の決着は年明けへ持ち越されそうだ。住宅ローンの世界でも、三菱UFJ銀行が基準金利を上げた一方で主要行の過半は据え置きを選び、判断を先送りする向きが目立った。",
+  "一方で、答えを明かさず期待をあおる演出も年末の風物詩だ。TOHO animationの謎のカウントダウンは、正体を明かさぬまま14日0時への好奇心をかき立て、ファンの間で憶測が飛び交っている。",
+  "決める側は決めきれず、黙っている側が注目を集める――年の瀬の五面に並んだ出来事は、先送りと小出しの情報戦が同時に進む年末らしい風景を映している。"
+ ],
+ "notice": "本紙の記事はウェブ検索の結果に基づく二次情報を中心に構成しており、一次資料を直接確認できていない箇所を含む。臨時国会の会期延長の確定日程は13日時点で検索では確認できず、記述は11日までの報道に基づく推移の紹介にとどめた。消費者物価指数（全国11月分）は12月18日公表予定のため、本号では東京都区部の先行指標までを掲載した。天気はこの環境からtenki.jp・気象庁の予報ページへ直接アクセスできず、Web検索で得られた二次情報に基づく。降水確率は確認できる数値が見当たらず『—』とした。日本国債10年・フラット35（買取型）・主要AIモデルAPI価格は新しい基準日の値を確認できず前号の基準を継続し、変動金利（大手行）は12月1日時点の主要13行調査に基づく個別行の値を掲載した。防災上の判断は気象庁の最新発表を確認するように。"
+}
